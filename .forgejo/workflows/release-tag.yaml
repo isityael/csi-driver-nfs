@@ -1,28 +1,11 @@
 name: Create fork release tag
 
 on:
-  push:
-    branches:
-      - isityael/dhi-hardening
-    paths:
-      - Dockerfile
-      - Dockerfile.release
-      - Makefile
-      - go.mod
-      - go.sum
-      - vendor/**
-      - cmd/**
-      - pkg/**
-      - .woodpecker/release.yaml
-      - .forgejo/workflows/release-tag.yaml
-      - hack/next-fork-tag.sh
-      - hack/create-forgejo-tag.sh
-      - hack/next-fork-tag.sh
-      - hack/create-forgejo-tag.sh
   workflow_dispatch:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/isityael/dhi-hardening'
     runs-on: ubuntu-latest
     steps:
       - name: Check out complete history

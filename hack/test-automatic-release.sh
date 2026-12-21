@@ -237,17 +237,15 @@ test_private_image_auth_contract() {
 
 test_forgejo_release_workflow_contract() {
   test -f "${RELEASE_WORKFLOW}"
-  yq -e '.["on"].push.branches | length == 1' \
+  yq -e '.["on"] | (length == 1 and has("workflow_dispatch"))' \
     "${RELEASE_WORKFLOW}" >/dev/null
-  yq -e '.["on"].push.branches[0] == "isityael/dhi-hardening"' \
-    "${RELEASE_WORKFLOW}" >/dev/null
-  yq -e '.["on"].push.paths[] | select(. == "Dockerfile.release")' \
+  yq -e ".jobs.release.if == \"github.ref == 'refs/heads/isityael/dhi-hardening'\"" \
     "${RELEASE_WORKFLOW}" >/dev/null
   yq -e '.jobs.release.steps[] | select(.name == "Create immutable release tag") | .env.FORGEJO_API_URL == "${{ github.server_url }}/api/v1"' \
     "${RELEASE_WORKFLOW}" >/dev/null
   yq -e '.jobs.release.steps[] | select(.name == "Create immutable release tag") | .env.FORGEJO_TOKEN == "${{ github.token }}"' \
     "${RELEASE_WORKFLOW}" >/dev/null
-  printf 'ok - Forgejo creates release tags for runtime-affecting merges\n'
+  printf 'ok - Forgejo only tags manual releases from the hardened branch\n'
 }
 
 test_dhi_platform_contract() {
