@@ -74,3 +74,4 @@ nfsplugin
 
 # Local isolated development worktrees
 .worktrees/
+.cache
