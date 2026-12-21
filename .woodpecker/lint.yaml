@@ -4,6 +4,14 @@ when:
   - event: [push, pull_request]
     branch: isityael/dhi-hardening
 
+clone:
+  git:
+    image: woodpeckerci/plugin-git:2.12.1
+    settings:
+      lfs: false
+      recursive: false
+      tags: false
+
 steps:
   - name: chart-version-guard
     image: git.m0sh1.cc/isityael/chart-version-guard:v0.1.0-ym.17
