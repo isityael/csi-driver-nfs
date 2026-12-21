@@ -20,7 +20,7 @@ import (
 	"flag"
 	"os"
 
-	"github.com/isityael/csi-driver-nfs/pkg/nfs"
+	"github.com/isityael/csi-driver-nfs/v4/pkg/nfs"
 
 	"k8s.io/klog/v2"
 )

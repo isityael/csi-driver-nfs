@@ -1,4 +1,4 @@
-module github.com/isityael/csi-driver-nfs
+module github.com/isityael/csi-driver-nfs/v4
 
 go 1.27.2
 

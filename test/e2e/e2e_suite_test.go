@@ -27,7 +27,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/isityael/csi-driver-nfs/pkg/nfs"
+	"github.com/isityael/csi-driver-nfs/v4/pkg/nfs"
 	"github.com/onsi/ginkgo/v2"
 	"github.com/onsi/gomega"
 	"k8s.io/kubernetes/test/e2e/framework"

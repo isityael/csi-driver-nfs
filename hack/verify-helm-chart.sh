@@ -49,6 +49,7 @@ if [[ -z "$(command -v helm)" ]]; then
 fi
 
 helm lint ${PKG_ROOT}/charts/latest/csi-driver-nfs
+python3 "${PKG_ROOT}/hack/verify-process-namespace.py"
 
 echo "Comparing image version between helm chart and manifests in deploy folder"
 

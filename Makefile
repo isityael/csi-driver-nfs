@@ -15,7 +15,7 @@
 CMDS=nfsplugin
 DEPLOY_FOLDER = ./deploy
 CMDS=nfsplugin
-PKG = github.com/isityael/csi-driver-nfs
+PKG = github.com/isityael/csi-driver-nfs/v4
 GINKGO_FLAGS = -ginkgo.v
 GO111MODULE = on
 GOPATH ?= $(shell go env GOPATH)

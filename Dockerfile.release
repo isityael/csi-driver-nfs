@@ -18,9 +18,9 @@ COPY pkg/ pkg/
 RUN BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" && \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -a \
     -ldflags "-s -w -extldflags '-static' \
-    -X github.com/isityael/csi-driver-nfs/pkg/nfs.driverVersion=${IMAGE_VERSION} \
-    -X github.com/isityael/csi-driver-nfs/pkg/nfs.gitCommit=${GIT_COMMIT} \
-    -X github.com/isityael/csi-driver-nfs/pkg/nfs.buildDate=${BUILD_DATE}" \
+    -X github.com/isityael/csi-driver-nfs/v4/pkg/nfs.driverVersion=${IMAGE_VERSION} \
+    -X github.com/isityael/csi-driver-nfs/v4/pkg/nfs.gitCommit=${GIT_COMMIT} \
+    -X github.com/isityael/csi-driver-nfs/v4/pkg/nfs.buildDate=${BUILD_DATE}" \
     -mod vendor -o /nfsplugin ./cmd/nfsplugin
 
 FROM dhi.io/debian-base:trixie-debian13-dev
