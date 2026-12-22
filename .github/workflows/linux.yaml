@@ -38,27 +38,3 @@ jobs:
     - name: Build container image
       if: github.event_name == 'push'
       run: DOCKER_CLI_EXPERIMENTAL=enabled make container
-
-  promote:
-    name: Create fork release tag
-    needs: build
-    if: >-
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/isityael/dhi-hardening'
-    runs-on: ubuntu-latest
-    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
-    timeout-minutes: 70
-    steps:
-      - name: Check out complete history
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Check fork policy
-        run: imagectl check-fork isityael/csi-driver-nfs
-      - name: Create immutable release tag
-        env:
-          FORGEJO_API_URL: ${{ github.server_url }}/api/v1
-          FORGEJO_REPOSITORY: ${{ github.repository }}
-          FORGEJO_TOKEN: ${{ github.token }}
-        run: imagectl release-fork

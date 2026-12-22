@@ -26,4 +26,3 @@ ${PKG_ROOT}/hack/verify-helm-chart-files.sh
 ${PKG_ROOT}/hack/verify-helm-chart.sh
 ${PKG_ROOT}/hack/verify-helm-chart-index.sh
 ${PKG_ROOT}/hack/verify-gomod.sh
-docker run --rm --platform linux/amd64 --network none --read-only --volume "${PKG_ROOT}:/src:ro" --workdir /src --entrypoint imagectl git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234 check-fork isityael/csi-driver-nfs
