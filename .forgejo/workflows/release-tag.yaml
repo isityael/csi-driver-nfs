@@ -7,27 +7,19 @@ jobs:
   release:
     if: github.ref == 'refs/heads/isityael/dhi-hardening'
     runs-on: ubuntu-latest
+    container: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
+    timeout-minutes: 70
     steps:
       - name: Check out complete history
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-
-      - name: Calculate release tag
-        id: release
-        env:
-          FORGEJO_API_URL: ${{ github.server_url }}/api/v1
-          FORGEJO_REPOSITORY: ${{ github.repository }}
-          FORGEJO_TOKEN: ${{ github.token }}
-        run: |
-          hack/wait-for-woodpecker-success.sh "${GITHUB_SHA}" ci/woodpecker/push/lint
-          hack/next-fork-tag.sh "${GITHUB_SHA}" >> "${GITHUB_OUTPUT}"
-
+          persist-credentials: false
+      - name: Check fork policy
+        run: imagectl check-fork isityael/csi-driver-nfs
       - name: Create immutable release tag
-        if: steps.release.outputs.create == 'true'
         env:
-          RELEASE_TAG: ${{ steps.release.outputs.tag }}
           FORGEJO_API_URL: ${{ github.server_url }}/api/v1
           FORGEJO_REPOSITORY: ${{ github.repository }}
           FORGEJO_TOKEN: ${{ github.token }}
-        run: hack/create-forgejo-tag.sh "${RELEASE_TAG}" "${GITHUB_SHA}"
+        run: imagectl release-fork

@@ -13,6 +13,10 @@ clone:
       tags: false
 
 steps:
+  - name: release-policy
+    image: git.m0sh1.cc/isityael/ci-release-tools:v1.0.2234
+    entrypoint: ["imagectl", "check-fork", "isityael/csi-driver-nfs"]
+
   - name: chart-version-guard
     image: git.m0sh1.cc/isityael/chart-version-guard:v0.1.0-ym.32
     # Upstream chart snapshots stay unchanged. helm-charts owns the deployed chart.
